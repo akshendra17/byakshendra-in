@@ -32,25 +32,31 @@ Edit **one file**: `src/data/projects.ts`.
 
 Site copy (about, contact email, GitHub) is also in `src/data/projects.ts` under `site`. Case study copy lives in `caseStudies`.
 
-TxnNova case study: `/projects/txnnova` (Vercel already rewrites unknown paths to `index.html`).
+TxnNova case study: `/projects/txnnova`. GitHub Pages serves `404.html` (a copy of `index.html`) so client routes still load.
 
-## Deploy to Vercel (free)
+## Deploy to GitHub Pages
 
-1. Push this repo to GitHub (e.g. `byakshendra-in`).
-2. In [Vercel](https://vercel.com), **Add New Project** and import the repo (separate from the TxnNova / wealthflow project).
-3. Framework preset: **Vite**. Build command: `npm run build`. Output: `dist`.
-4. Add custom domains:
-   - `byakshendra.in` (apex)
-   - `www.byakshendra.in` → redirect to apex (optional)
+Pushes to `main` run `.github/workflows/pages.yml`: install, `npm run build`, copy `index.html` to `404.html`, publish `dist`.
 
-### DNS (at your domain registrar)
+Custom domain: `byakshendra.in` (apex). `www` should CNAME to `akshendra17.github.io` so GitHub can redirect it to the apex.
+
+### DNS (at GoDaddy)
+
+Leave existing subdomain records alone (e.g. `txnnova` → Vercel).
 
 | Record | Name | Value |
 |--------|------|--------|
-| A or ALIAS | `@` | Vercel apex IP / ALIAS (shown in Vercel dashboard) |
-| CNAME | `www` | `cname.vercel-dns.com` |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| AAAA | `@` | `2606:50c0:8000::153` |
+| AAAA | `@` | `2606:50c0:8001::153` |
+| AAAA | `@` | `2606:50c0:8002::153` |
+| AAAA | `@` | `2606:50c0:8003::153` |
+| CNAME | `www` | `akshendra17.github.io` |
 
-Leave existing subdomain records alone (e.g. `txnnova` → wealthflow frontend project).
+Remove the GoDaddy parking A records on `@` before adding the GitHub ones.
 
 ## Build
 
