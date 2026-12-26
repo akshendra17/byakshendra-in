@@ -1,0 +1,94 @@
+.block,
+.faq,
+.close {
+  padding: var(--space-800) var(--space-400);
+  background: var(--city-plaster);
+  color: var(--city-ink);
+  border-block-start: 8px solid var(--city-plaster-deep);
+}
+
+.faq {
+  background: var(--city-walk);
+}
+
+.lead {
+  max-width: var(--measure);
+  margin-block-start: var(--space-300);
+  color: var(--city-ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+  margin-block-start: var(--space-400);
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: var(--space-75) var(--space-100);
+  text-decoration: none;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  transition:
+    transform var(--duration-fast) var(--ease),
+    background-color var(--duration-fast) var(--ease);
+}
+
+.primary {
+  background: #1f3a34;
+  color: #f3ead8;
+}
+
+.secondary {
+  background: transparent;
+  color: var(--city-ink);
+  box-shadow: inset 0 0 0 2px var(--city-ink);
+}
+
+.primary:hover,
+.secondary:hover {
+  transform: translateY(-2px);
+}
+
+.primary:active,
+.secondary:active {
+  transform: scale(0.98);
+}
+
+.list {
+  margin: var(--space-400) 0 0;
+}
+
+.item {
+  padding: var(--space-300) 0;
+  border-block-start: 1px solid color-mix(in srgb, var(--city-ink) 18%, transparent);
+}
+
+.item dd {
+  margin: var(--space-100) 0 0;
+  max-width: var(--measure);
+}
+
+.footer {
+  padding: var(--space-400);
+  background: var(--city-walk);
+  color: var(--city-ink);
+}
+
+.footer a {
+  color: inherit;
+}
+
+@media (max-width: 720px) {
+  .block,
+  .faq,
+  .close,
+  .footer {
+    padding-inline: var(--space-200);
+  }
+}

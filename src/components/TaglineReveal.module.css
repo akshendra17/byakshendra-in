@@ -1,0 +1,33 @@
+.section {
+  padding: var(--space-900) var(--space-400);
+  background: var(--city-plaster);
+  color: var(--city-ink);
+}
+
+.copy {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.line {
+  display: block;
+}
+
+.off,
+.on {
+  transition: color 700ms var(--ease), opacity 700ms var(--ease);
+}
+
+.off {
+  color: color-mix(in srgb, var(--city-ink) 30%, transparent);
+}
+
+.on {
+  color: var(--city-ink);
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: var(--space-800) var(--space-200);
+  }
+}
